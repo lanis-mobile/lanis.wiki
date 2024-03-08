@@ -17,6 +17,8 @@ sequenceDiagram
     Schulportal->>Client: [200] Set Cookie-Header with SID
 ```
 
+Um sicherzustellen, dass der Login erfolgreich abläuft, müssen die Cookies bei jeder Anfrage genauso, wie im Browser geparsed werden. Andernfalls ist eine Authentifizierung nicht möglich.
+
 ## request to login URL
 **Method:** POST
 
