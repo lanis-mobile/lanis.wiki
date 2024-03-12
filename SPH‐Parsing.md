@@ -1,5 +1,63 @@
 Das Schulportal selber bietet keine direkte REST API, über die Daten einfach abgegriffen werden können. Stattdessen werden die HTML Dokumente heruntergeladen und deren Daten ausgelesen. Diesen Vorgang wird Parsing genannt.
 
+### Grundlagen
+Das Schulportal selber besteht aus [vielen verschiedenen Modulen](https://info.schulportal.hessen.de/das-sph/sph-ueberblick/). Der Teilbereich, auf die wir uns hier Fokussieren, ist die [Pädagogische Organisation](https://info.schulportal.hessen.de/das-sph/sph-paedorg/), die durch ihre Applets Lösungen für viele Probleme des Schulaltags bietet. Nicht jede Schule verwendet die selben Applets. Jede Schule aktiviert Applets auf basis ihrer Anforderungen. 
+
+Jede Schule hat eine eigene Schul-ID. Die [Schuldatenbank des Hessischen Bildungsservers](https://schul-db.bildung.hessen.de/schul_db.html) ist zwar etwas veraltet, aber sie bietet einen guten Einstieg in das Verständnis des Schulportals. 
+
+### Schulinfomrationen erhalten
+Glücklicherweise müssen keinerlei Authorisationen erfolgen, um einige Schuldaten zur erhalten. Der Schulportal Path `exporteur.php?[]` gibt einige Infomrationen von nutzen zurück. Hier eine grobe Auflistung:
+
+```url
+[GET] https://startcache.schulportal.hessen.de/exporteur.php?a=schoollist
+→ JSON mit allen verfügbaren Schulen nach Landkreis sortiert. 
+
+[GET] https://startcache.schulportal.hessen.de/exporteur.php?a=school&i=<schoolID>
+→ JSON mit Schulspezifischen kosmetischen Informationen.
+
+[GET] https://startcache.schulportal.hessen.de/exporteur.php?a=schoollogo&i=<schoolID>
+→ Schullogo, sofern vorhanden
+
+[GET] https://startcache.schulportal.hessen.de/exporteur.php?a=schoolbg&i=<schoolID>&s=<xs|sm|md|lg>
+→ Hintergrundbild der Schule in verschiedenen Auflösungen. 
+```
+
+### Authentication & Authorisation
+Um mit dem Schulortal zu interagieren muss (fast) jede Anfrage autorisiert werden. Dies passiert durch den "sid" (=Session ID) Cookie, der bei der Authentifizierung erhalten wird. 
+
+Das Folgende Schema beschreibt den Authentifizierungs-Workflow des Schulportals (nur Pädergogische Organisation), den der Webbrowser macht.
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant Client
+    participant Schulportal
+
+    Client->>Schulportal: [POST] request to login URL
+    Schulportal-->>Client:[302] Responds with redirect if credentials are valid
+    Client->>Schulportal: [GET] follow redirect to optain login URL
+    Schulportal-->>Client: [302] Redirects with login URL
+    Client-->>Browser:[GET] Open login URL to Authenticate Browser
+    Client->>Schulportal: [GET] follow redirect to log into session
+    Schulportal->>Client: [200] Set Cookie-Header with SID
+```
+
+Um sicherzustellen, dass der Login erfolgreich abläuft, müssen die Cookies bei jeder Anfrage genauso, wie im Browser geparsed werden. Andernfalls ist eine Authentifizierung nicht möglich.
+
+**request to login URL**
+```url
+Method: POST
+URL: "https://login.schulportal.hessen.de/?i=$schoolID"
+
+Query Parameters:
+- user: "schoolID.username"
+- user2: "username"
+- password: "password"
+
+Options:
+- Content Type: "application/x-www-form-urlencoded"
+```
+
 ### Regex vs. CSS selector & Browser like API's
 
 Beim Parsen von HTML Dokumenten gibt es erstmal zwei grundlegende Ansätze.
