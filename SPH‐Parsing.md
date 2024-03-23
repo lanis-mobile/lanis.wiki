@@ -58,6 +58,18 @@ Options:
 - Content Type: "application/x-www-form-urlencoded"
 ```
 
+### Ende-zu-Ende Verschlüsselung
+Einige inhalte im Schulporal sind durch eine 2nd level verschlüsselung zusätzlich abgesichert. Wird der HTML quellcode der Server-Response betrachtet, dann fällt ziemlich schnell auf, dass die HTML-Tags, mit den gewünschten Informationen nicht vorhanden sind und stattdessen an deren Stelle ein `<encoded>` Tag mit dem verschlüsselten Informationen vorhanden ist. Werden diese Informationen Decodiert und an stelle des '<encoded>' Tags 
+
+Dabei verwendet das Schulportal eine veraltete Libary jCryption.
+
+Während einige inhalte des Schulportals durch diese Verschlüsselung abgesichert sind, sind viele Elemente auch ohne Verschlüsselung zugänglich. Beispielsweise benötigt man für den Vertretungsplan, den Kalender oder den Stundenplan keine zusätzliche Entschlüsselung. Wenn Inhalte privat werden gibt es in der Regel zusätzliche Verschlüsselungen. ("Mein Unterricht"; "Nachrichten")
+
+Eine funktionierende Version der Entschlüsselung haben wir [hier Implementiert](https://github.com/alessioC42/lanis-mobile/blob/main/app/lib/client/cryptor.dart). 
+
+
+
+
 ### Regex vs. CSS selector & Browser like API's
 
 Beim Parsen von HTML Dokumenten gibt es erstmal zwei grundlegende Ansätze.
