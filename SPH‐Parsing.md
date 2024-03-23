@@ -67,11 +67,20 @@ Während einige inhalte des Schulportals durch diese Verschlüsselung abgesicher
 
 Eine funktionierende Version der Entschlüsselung haben wir [hier Implementiert](https://github.com/alessioC42/lanis-mobile/blob/main/app/lib/client/cryptor.dart). 
 
+### unterstützte Applets Auflisten
+Ein Punkt, an dem ich andere Projekte (und anfangs auch dieses) scheitern sehe ist der korrekte Umgang mit mehrschulischem Support. Da verschiedene Schulen (und andere Account-Typen) unterschiedlichen Applet zugang haben ist es wichtige diese Korrekt zu erkennen. 
 
+Dazu kann man sich das Navigationsmenü zu nutze machen, da sieses dynamisch über eine AJAX request geladen wird. 
+
+![image](https://github.com/alessioC42/lanis-mobile/assets/84250128/f7cd91b0-433b-4436-adeb-cd2a02ae8cd0)
+```url
+[GET] https://start.schulportal.hessen.de/startseite.php?a=ajax&f=apps
+```
+Ein Fehler, den wir gemacht haben, ist das Matchen der Applets nach ihren Namen. Es stellte sich heraus, dass die Namen von den Schulen geändert werden könnten. Stattdessen sollte auf das Feld `link` geprüft werden, da sich dieses nicht dynamisch ändern lässt. 
+![image](https://github.com/alessioC42/lanis-mobile/assets/84250128/686c1e5e-d1db-4085-9275-da0507a12e5a)
 
 
 ### Regex vs. CSS selector & Browser like API's
-
 Beim Parsen von HTML Dokumenten gibt es erstmal zwei grundlegende Ansätze.
 
 **RegEx**
