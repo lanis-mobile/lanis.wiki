@@ -3,7 +3,7 @@ Es gibt 2 verschiedene Arten den Vertretungsplan aus dem Schulportal zu erhalten
 
 ![image](https://github.com/alessioC42/lanis-mobile/assets/84250128/d359a1f1-aec0-498c-88c3-5b831998a250)
 
-#### AJAX (Button existiert)
+#### AJAX
 Wenn der Button existiert, dann ist ein AJAX Endpoint exposed, der die Tabelle mit den neuen Daten versorgt. ([bootstrap-table](https://bootstrap-table.com/) hat eine eingebaute ajax-funktion, die hier verwendet wird)
 ```http
 POST https://start.schulportal.hessen.de/vertretungsplan.php
@@ -36,3 +36,6 @@ interface SPHVplanEntry {
   _hervorgehoben: any[];
 }
 ```
+
+#### Parsed
+wip
